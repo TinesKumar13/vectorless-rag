@@ -56,7 +56,10 @@ Answer:`;
 
   private assembleContext(chunks: RetrievedChunk[]): string {
     return chunks
-      .map((c, i) => `[${i + 1}] From "${c.nodeTitle}":\n${c.chunkText}`)
+      .map(
+        (c, i) =>
+          `[${i + 1}] From "${c.nodeTitle}":\n${c.chunkText.slice(0, 500)}`,
+      )
       .join('\n\n');
   }
 }
